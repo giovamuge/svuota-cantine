@@ -39,8 +39,15 @@ document.getElementById("extractButton").addEventListener("click", () => {
 function extractNamesFromCSV(text) {
 	return text.split("\n").slice(1).map((row) => {
 		const [order, firstName, lastName] = row.split(",");
-		return { order: parseInt(order), name: `${firstName} ${lastName}` };
-	});
+		
+		// Controllo se i valori sono definiti e non vuoti
+		if (!order || !firstName || !lastName || 
+			order.trim() === "" || firstName.trim() === "" || lastName.trim() === "") {
+			return null; // Ignora questa riga
+		}
+		
+		return { order: parseInt(order), name: `${firstName.trim()} ${lastName.trim()}` };
+	}).filter(item => item !== null); // Rimuovi gli elementi null
 }
 
 function getRandomNames(names, count) {
